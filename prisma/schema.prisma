@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model user {
+  id    Int    @id @default(autoincrement())
+  name  String
+  email String @unique
+  location String 
+  age Int
+  gender gender @default(male)
+  role role @default(user)
+  items items[]
+
+}
+model items{
+  Itemid Int @id @default(autoincrement())
+  itemName String @unique
+itemQuantity Int
+itemDiscription String
+catagory catagory[]
+PurchasedBy user @relation(fields: [PurchasedById] , references: [id])
+PurchasedById Int
+
+}
+
+model catagory{
+  id Int @default(autoincrement()) @id
+ catagoryList String 
+ items items[]
+}
+
+enum gender{
+  male
+  female
+}
+enum role{
+  user
+  admin
+}
