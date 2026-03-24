@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
 import { AuthenticationService } from './authentication.service';
 import { AuthenticationController } from './authentication.controller';
-import { AuthenticationService } from './authentication.service';
+import { PrismaService } from 'src/prisma/prisma.service';
 
 @Module({
-  providers: [AuthenticationService],
-  controllers: [AuthenticationController]
+  providers: [AuthenticationService, PrismaService],
+  controllers: [AuthenticationController],
+  exports: [AuthenticationService],
 })
 export class AuthenticationModule {}
